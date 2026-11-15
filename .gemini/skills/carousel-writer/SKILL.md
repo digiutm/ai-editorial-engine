@@ -7,6 +7,7 @@ allowed-tools: Read, Write, Edit, Glob, Grep
 # Carousel writer
 
 The source blog post is passed as the argument: $ARGUMENTS (a path in `content/blog/`).
+(If your tool shows `$ARGUMENTS` literally instead of a path, ask the user which file to use.)
 
 ## 1. Load the rules
 
