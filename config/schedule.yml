@@ -1,0 +1,19 @@
+# Human-readable publishing plan. Times are LOCAL to the timezone in config/editorial.yml.
+#
+# Two different clocks are at work (see docs/timezones.md):
+#   1. When GitHub Actions PREPARES content: the cron lines inside .github/workflows/*.yml
+#   2. When your audience SEES content: the slots below, sent to Buffer as exact UTC times
+
+carousel_slots:
+  # weekday: local time (24h). A carousel without its own publish_at takes the next free slot.
+  tuesday: "09:30"
+  thursday: "12:15"
+
+blog:
+  # Blog posts go to WordPress as drafts; a human picks the publish time there.
+  drafts_per_week: 1
+
+# What the workflows do, and when (keep in sync with the cron lines):
+workflow_times:
+  draft-blog: "Mondays 06:17 local"     # .github/workflows/draft-blog.yml
+  health-check: "Fridays 08:23 local"   # .github/workflows/health-check.yml

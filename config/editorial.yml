@@ -1,0 +1,27 @@
+# Editorial settings read by every skill and script.
+# Change the values; keep the keys.
+
+brand_name: "Northlight Studio"      # hypothetical example brand
+language: "en-US"
+
+# IANA timezone of your AUDIENCE, used to turn local publish times into UTC.
+# Full list: https://en.wikipedia.org/wiki/List_of_tz_database_time_zones
+timezone: "Europe/London"
+
+blog:
+  min_words: 900
+  max_words: 1600
+  max_title_chars: 65
+  meta_description_chars: [120, 155]   # min, max
+
+carousel:
+  min_slides: 5
+  max_slides: 10        # Instagram API carousels accept up to 10 items
+  max_words_per_slide: 30
+  caption_max_chars: 2200
+
+approval:
+  # Every piece needs a human-approved pull request before publishing.
+  require_pull_request: true
+  # Days a draft can wait for review before the health check flags it.
+  stale_draft_days: 7

@@ -1,0 +1,13 @@
+# One word or phrase per line. Lines starting with # are ignored.
+# scripts/validate_content.py fails any draft that contains one of these (case-insensitive).
+in today's fast-paced world
+game-changing
+game changer
+revolutionary
+seamless
+next-level
+supercharge
+unlock the power
+delve
+it is important to note
+needless to say

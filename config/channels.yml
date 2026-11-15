@@ -1,0 +1,28 @@
+# Where approved content goes.
+# Secrets (passwords, API keys) are NEVER written here. Each one is named below and stored in
+# GitHub: Settings > Secrets and variables > Actions.
+
+wordpress:
+  enabled: false                       # set to true once the secrets below exist
+  site_url: "https://example.com"      # no trailing slash
+  post_status: "draft"                 # keep "draft": a human presses Publish in WordPress
+  secrets:
+    user: WP_USER                      # WordPress username
+    app_password: WP_APP_PASSWORD      # Users > Profile > Application Passwords
+
+buffer:
+  enabled: false
+  api_url: "https://api.buffer.com"
+  secrets:
+    api_key: BUFFER_API_KEY
+  channels:
+    # Channel IDs come from Buffer (see docs/commands.md, "List Buffer channels").
+    # Channel IDs are not secret, but they are yours: replace these placeholders.
+    instagram: "REPLACE_WITH_CHANNEL_ID"
+    linkedin: "REPLACE_WITH_CHANNEL_ID"
+
+images:
+  # Buffer needs a public URL for every image. In a PUBLIC repository, committed images are
+  # served from raw.githubusercontent.com. In a private repository, set this to your own
+  # public media host (for example an S3 bucket or your website's uploads folder).
+  public_base_url: "https://raw.githubusercontent.com/{owner}/{repo}/main"

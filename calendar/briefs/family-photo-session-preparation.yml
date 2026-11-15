@@ -1,0 +1,24 @@
+# A content brief. The draft-blog workflow picks the "ready" brief with the earliest "due" date.
+# Status flow: idea -> ready -> drafted  (you set "ready"; the workflow sets "drafted")
+
+title: "How to Prepare Your Kids for a Family Photo Session"
+slug: "prepare-kids-family-photo-session"
+status: ready
+due: 2026-12-01            # optional: earliest due date is drafted first
+primary_keyword: "how to prepare kids for family photos"
+reader_problem: >
+  Parents worry their children will be tired, bored or uncooperative and that the photos will
+  look forced.
+angle: "Preparation happens in the week before the shoot, not on the day."
+key_points:
+  - Pick the time slot around the youngest child's routine
+  - Choose outfits that coordinate without matching
+  - Explain the session to children as a game, not a performance
+  - What to pack (snacks, a favourite toy, a spare top)
+  - What the photographer handles so parents can relax
+cta: "Get the free checklist"
+target_words: 1100
+repurpose:
+  carousel: true
+  social: true
+notes: "Hypothetical example brief for the Northlight Studio demo brand."

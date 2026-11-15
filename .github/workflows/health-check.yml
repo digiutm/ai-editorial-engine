@@ -1,0 +1,31 @@
+# Weekly check for silent failures. A failed run sends you GitHub's failure email.
+name: Health check
+
+on:
+  schedule:
+    - cron: "23 8 * * 5"
+      timezone: "Europe/London"
+  workflow_dispatch:
+
+permissions:
+  actions: read
+  contents: read
+  pull-requests: read
+
+jobs:
+  health:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v6
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+
+      - run: pip install -r requirements.txt
+
+      - name: Check the engine
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python scripts/health_check.py

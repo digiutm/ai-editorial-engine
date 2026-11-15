@@ -1,0 +1,19 @@
+# Secrets never go in the repository: use GitHub Secrets or a local .env that stays here
+.env
+.env.*
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Editors and systems
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Working files the workflows create
+check.txt
+pr-body.md

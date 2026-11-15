@@ -1,0 +1,106 @@
+# Pipeline 1, step 1: draft a blog post from the next ready brief and open a pull request.
+# Runs every Monday at 06:17 London time, or by hand from the Actions tab.
+name: Draft blog post
+
+on:
+  schedule:
+    # Off the top of the hour: GitHub delays or drops more runs at hh:00 under heavy load.
+    - cron: "17 6 * * 1"
+      timezone: "Europe/London"     # change to your timezone (see docs/timezones.md)
+  workflow_dispatch:
+    inputs:
+      brief:
+        description: "Brief to draft, e.g. calendar/briefs/my-topic.yml (empty = next ready brief)"
+        required: false
+        default: ""
+
+permissions:
+  contents: write        # push the draft branch
+  pull-requests: write   # open the review pull request
+
+concurrency:
+  group: draft-blog
+  cancel-in-progress: false
+
+jobs:
+  draft:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v6
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+
+      - run: pip install -r requirements.txt
+
+      - name: Pick the brief
+        id: pick
+        env:
+          BRIEF: ${{ inputs.brief }}   # passed through env, never pasted into the script
+        run: |
+          if [ -n "$BRIEF" ]; then
+            python scripts/next_brief.py --brief "$BRIEF"
+          else
+            python scripts/next_brief.py
+          fi
+
+      - name: Draft with Claude
+        if: steps.pick.outputs.found == 'true'
+        uses: anthropics/claude-code-action@v1
+        with:
+          anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          prompt: "/blog-writer ${{ steps.pick.outputs.brief }}"
+          claude_args: |
+            --max-turns 40
+            --allowedTools "Read,Write,Edit,Glob,Grep,WebSearch,WebFetch"
+
+      - name: Check, record and open the pull request
+        if: steps.pick.outputs.found == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          BRIEF: ${{ steps.pick.outputs.brief }}
+          SLUG: ${{ steps.pick.outputs.slug }}
+        run: |
+          draft="content/blog/$SLUG.md"
+          if [ ! -f "$draft" ]; then
+            echo "::error::Claude finished without creating $draft. Open the step log above."
+            exit 1
+          fi
+          python scripts/next_brief.py --mark-drafted "$BRIEF"
+
+          # Pull requests opened by this workflow don't trigger other workflows,
+          # so the content check runs here and its result goes into the PR description.
+          if python scripts/validate_content.py "$draft" > check.txt 2>&1; then
+            result="✅ Automatic content check passed."
+          else
+            result="❌ Automatic content check found problems: see the list below."
+          fi
+
+          branch="draft/blog-$SLUG"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -c "$branch"
+          git add content/blog calendar/briefs
+          git commit -m "Draft blog post: $SLUG"
+          git push origin "$branch"
+
+          {
+            echo "AI draft from \`$BRIEF\`. Review it like any writer's first draft."
+            echo
+            echo "$result"
+            echo
+            echo '```'
+            grep -E "::(error|warning)" check.txt || echo "No problems listed."
+            echo '```'
+            echo
+            echo "**Before approving:**"
+            echo "- [ ] Read \`editor_notes\` in the front matter first"
+            echo "- [ ] Facts and numbers checked against the listed sources"
+            echo "- [ ] Sounds like us, not like a generic AI article"
+            echo "- [ ] Change \`status: draft\` to \`status: approved\`, then merge"
+          } > pr-body.md
+          gh pr create --base main --head "$branch" \
+            --title "Review blog draft: $SLUG" --body-file pr-body.md

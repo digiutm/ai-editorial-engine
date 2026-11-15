@@ -1,0 +1,31 @@
+name: Content idea
+description: Capture an idea for a blog post or carousel. Turn it into a brief in calendar/briefs/ when it's ready.
+title: "Idea: "
+labels: ["idea"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Reader problem
+      description: What is the reader stuck on? Use their words.
+    validations:
+      required: true
+  - type: input
+    id: keyword
+    attributes:
+      label: Search phrase (optional)
+      description: What would they type into Google?
+  - type: textarea
+    id: points
+    attributes:
+      label: Key points
+      description: One per line. Rough is fine.
+  - type: dropdown
+    id: formats
+    attributes:
+      label: Formats
+      multiple: true
+      options:
+        - Blog post
+        - Carousel
+        - Social posts

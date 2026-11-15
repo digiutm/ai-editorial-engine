@@ -1,0 +1,78 @@
+# Pipeline 2, step 1: when a blog post is approved, draft its carousel and open a pull request.
+name: Draft carousel
+
+on:
+  push:
+    branches: [main]
+    paths: ["content/blog/**"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: draft-carousel
+  cancel-in-progress: false
+
+jobs:
+  carousel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v6
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+
+      - run: pip install -r requirements.txt
+
+      - name: Find a post that needs a carousel
+        id: pick
+        run: python scripts/carousel_candidates.py
+
+      - name: Write the slides with Claude
+        if: steps.pick.outputs.found == 'true'
+        uses: anthropics/claude-code-action@v1
+        with:
+          anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          prompt: "/carousel-writer ${{ steps.pick.outputs.post }}"
+          claude_args: |
+            --max-turns 20
+            --allowedTools "Read,Write,Edit,Glob,Grep"
+
+      - name: Build the Canva CSV and open the pull request
+        if: steps.pick.outputs.found == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          SLUG: ${{ steps.pick.outputs.slug }}
+        run: |
+          file="content/carousels/$SLUG/carousel.md"
+          if [ ! -f "$file" ]; then
+            echo "::error::Claude finished without creating $file."
+            exit 1
+          fi
+          python scripts/build_carousel_csv.py "$file"
+
+          branch="draft/carousel-$SLUG"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -c "$branch"
+          git add "content/carousels/$SLUG"
+          git commit -m "Draft carousel: $SLUG"
+          git push origin "$branch"
+
+          {
+            echo "Carousel copy for \`$SLUG\`, plus \`slides.csv\` for Canva Bulk Create."
+            echo
+            echo "**Before approving:**"
+            echo "- [ ] Edit the slide copy and caption on this branch"
+            echo "- [ ] Design the slides in Canva from \`slides.csv\`, export PNGs"
+            echo "- [ ] Add them here as \`slide-01.png\`, \`slide-02.png\`... (one per slide)"
+            echo "- [ ] Optional: set \`publish_at\` (local time, \`YYYY-MM-DD HH:MM\`)"
+            echo "- [ ] Change \`status: draft\` to \`status: approved\`, then merge"
+          } > pr-body.md
+          gh pr create --base main --head "$branch" \
+            --title "Review carousel: $SLUG" --body-file pr-body.md

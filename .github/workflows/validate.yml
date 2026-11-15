@@ -1,0 +1,40 @@
+# Quality gate: checks content on every pull request a person updates.
+name: Validate content
+
+on:
+  pull_request:
+    paths: ["content/**", "brand/banned-words.txt", "config/editorial.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0   # full history, so we can see which files the PR changed
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+
+      - run: pip install -r requirements.txt
+
+      - name: Check content
+        env:
+          BASE: ${{ github.base_ref }}
+        run: |
+          if [ -n "$BASE" ]; then
+            files=$(git diff --name-only "origin/$BASE...HEAD" -- content/ | grep '\.md$' || true)
+            if [ -z "$files" ]; then
+              echo "No content files changed."
+              exit 0
+            fi
+            python scripts/validate_content.py $files
+          else
+            python scripts/validate_content.py
+          fi
