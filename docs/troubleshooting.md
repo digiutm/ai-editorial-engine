@@ -45,7 +45,7 @@ Claude" step log. Raise `--max-turns` if the log ends mid-task.
 **The draft ignores the brand voice or a skill rule.**
 Cause: the rule is vague, buried, or contradicts another file.
 Fix: make the rule specific and testable ("paragraphs of 2-4 sentences", not "keep it short").
-Move hard rules into `CLAUDE.md`. Add a banned phrase to `brand/banned-words.txt` so the check
+Move hard rules into `AGENTS.md`. Add a banned phrase to `brand/banned-words.txt` so the check
 catches it every time.
 
 **Voice drifts over months.**

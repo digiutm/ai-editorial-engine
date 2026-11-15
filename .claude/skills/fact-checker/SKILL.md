@@ -7,10 +7,11 @@ allowed-tools: Read, Edit, Glob, Grep, WebSearch, WebFetch
 # Fact-checker
 
 The draft to check is passed as the argument: $ARGUMENTS
+(If your tool shows `$ARGUMENTS` literally instead of a path, ask the user which file to use.)
 
 ## Steps
 
-1. Read `CLAUDE.md` and the draft.
+1. Read `AGENTS.md` and the draft.
 2. List every checkable claim: numbers, dates, prices, limits, platform rules, legal or health
    statements, quotes, and anything named as "the best" or "the most".
 3. For each claim, open the source listed in `sources`. If there is none, search for a

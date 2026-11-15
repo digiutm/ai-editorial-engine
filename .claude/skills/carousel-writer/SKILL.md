@@ -10,7 +10,7 @@ The source blog post is passed as the argument: $ARGUMENTS (a path in `content/b
 
 ## 1. Load the rules
 
-Read `CLAUDE.md`, `brand/voice.md`, `brand/audience.md`, `brand/offers.md`,
+Read `AGENTS.md`, `brand/voice.md`, `brand/audience.md`, `brand/offers.md`,
 `brand/banned-words.txt` and `config/editorial.yml` (the `carousel` section), then the post.
 
 ## 2. Find the carousel inside the post

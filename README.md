@@ -21,6 +21,24 @@ Companion repository for the book *The AI Editorial Engine* by Ema Abou.
 
 Nothing goes live without a human approval.
 
+## Use it with any AI
+
+One rulebook ([`AGENTS.md`](AGENTS.md)) and one set of skills ([`.claude/skills/`](.claude/skills/))
+serve every AI tool. Tools that open the repository read them automatically:
+
+| Tool | Reads the rules from | Reads skills from |
+|---|---|---|
+| Claude Code | `CLAUDE.md` (imports `AGENTS.md`) | `.claude/skills/` |
+| Cursor | `AGENTS.md` | `.claude/skills/`, `.agents/skills/` |
+| OpenAI Codex | `AGENTS.md` | `.agents/skills/` |
+| Gemini CLI | `GEMINI.md` (imports `AGENTS.md`) | `.gemini/skills/` |
+| Grok Build | `AGENTS.md` | `.grok/skills/` |
+| GitHub Copilot | `AGENTS.md` | `.github/skills/` |
+
+Chat apps (claude.ai, ChatGPT, Gemini, Grok) connect to the repository or take uploaded skills;
+the book walks through each one. Edit skills only in `.claude/skills/`, then run
+`python scripts/sync_skills.py` to refresh the copies; a check fails if a copy drifts.
+
 ## Quick start
 
 1. Click **Use this template** (top right) to create your own copy. Don't fork: GitHub disables
@@ -42,8 +60,9 @@ Nothing goes live without a human approval.
 
 | Path | What's inside |
 |---|---|
-| [`CLAUDE.md`](CLAUDE.md) | The rulebook every AI reads first |
-| [`AGENTS.md`](AGENTS.md) | Pointer for Codex, Gemini CLI, Copilot and other agents |
+| [`AGENTS.md`](AGENTS.md) | The one rulebook every AI reads first |
+| [`CLAUDE.md`](CLAUDE.md), [`GEMINI.md`](GEMINI.md) | One-line pointers that load `AGENTS.md` in Claude Code and Gemini CLI |
+| `.agents/`, `.github/skills/`, `.gemini/`, `.grok/` | Synced copies of the skills for other tools (never edit these) |
 | [`brand/`](brand/) | Voice, audience, offers, banned words |
 | [`config/`](config/) | Editorial rules, publishing channels, posting schedule |
 | [`.claude/skills/`](.claude/skills/) | `blog-writer`, `carousel-writer`, `fact-checker`, `repurposer` |

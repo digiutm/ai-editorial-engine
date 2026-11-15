@@ -3,9 +3,14 @@
     python scripts/sync_skills.py
 
 .claude/skills/ stays the single source. This makes copies in:
-    .agents/skills/   (OpenAI Codex and other agents)
+    .agents/skills/   (OpenAI Codex, Cursor and other agents)
     .github/skills/   (GitHub Copilot)
-Edit skills only in .claude/skills/, then run this again. Copies are overwritten.
+    .gemini/skills/   (Gemini CLI)
+    .grok/skills/     (Grok Build)
+Cursor also reads .claude/skills/ directly. Edit skills only in .claude/skills/, run this script,
+and commit the copies so cloud-based tools see them too. Copies are overwritten.
+
+    python scripts/sync_skills.py --check   # exit with an error if any copy is out of date
 """
 
 from __future__ import annotations
@@ -15,11 +20,27 @@ import shutil
 from common import ROOT
 
 SOURCE = ROOT / ".claude" / "skills"
-TARGETS = [ROOT / ".agents" / "skills", ROOT / ".github" / "skills"]
+TARGETS = [ROOT / folder / "skills" for folder in (".agents", ".github", ".gemini", ".grok")]
+
+
+def snapshot(folder):
+    """Every file under a folder with its bytes, so two folders can be compared."""
+    if not folder.exists():
+        return {}
+    return {p.relative_to(folder).as_posix(): p.read_bytes()
+            for p in sorted(folder.rglob("*")) if p.is_file()}
 
 
 def main() -> None:
+    import sys
     skills = [folder for folder in SOURCE.iterdir() if (folder / "SKILL.md").exists()]
+    if "--check" in sys.argv:
+        source = snapshot(SOURCE)
+        stale = [t.relative_to(ROOT).as_posix() for t in TARGETS if snapshot(t) != source]
+        if stale:
+            raise SystemExit("Out of date: " + ", ".join(stale) + ". Run python scripts/sync_skills.py")
+        print("All skill copies match .claude/skills/.")
+        return
     for target in TARGETS:
         if target.exists():
             shutil.rmtree(target)

@@ -1,0 +1,30 @@
+# Keeps every AI tool's copy of the skills identical to the source in .claude/skills/.
+# Fails (red cross on the pull request) if someone edited a copy or forgot to run the sync.
+name: Check skill copies
+
+on:
+  pull_request:
+    paths: [".claude/skills/**", ".agents/skills/**", ".github/skills/**", ".gemini/skills/**", ".grok/skills/**"]
+  push:
+    branches: [main]
+    paths: [".claude/skills/**", ".agents/skills/**", ".github/skills/**", ".gemini/skills/**", ".grok/skills/**"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v6
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+
+      - run: pip install -r requirements.txt
+
+      - name: Compare every copy with .claude/skills/
+        run: python scripts/sync_skills.py --check

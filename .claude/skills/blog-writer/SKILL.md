@@ -7,11 +7,12 @@ allowed-tools: Read, Write, Edit, Glob, Grep, WebSearch, WebFetch
 # Blog writer
 
 The brief to use is passed as the argument: $ARGUMENTS
+(If your tool shows `$ARGUMENTS` literally instead of a path, ask the user which file to use.)
 If no argument is given, run `python scripts/next_brief.py` and use the brief it names.
 
 ## 1. Load the rules
 
-Read, in this order: `CLAUDE.md`, `brand/voice.md`, `brand/audience.md`, `brand/offers.md`,
+Read, in this order: `AGENTS.md`, `brand/voice.md`, `brand/audience.md`, `brand/offers.md`,
 `brand/banned-words.txt`, `config/editorial.yml`, then the brief.
 
 ## 2. Plan before writing

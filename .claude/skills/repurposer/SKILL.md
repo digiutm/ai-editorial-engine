@@ -7,8 +7,9 @@ allowed-tools: Read, Write, Glob, Grep
 # Repurposer
 
 The source blog post is passed as the argument: $ARGUMENTS
+(If your tool shows `$ARGUMENTS` literally instead of a path, ask the user which file to use.)
 
-1. Read `CLAUDE.md`, `brand/voice.md`, `brand/audience.md`, `brand/offers.md` and
+1. Read `AGENTS.md`, `brand/voice.md`, `brand/audience.md`, `brand/offers.md` and
    `brand/banned-words.txt`, then the post.
 2. Write three versions. Each one makes a single point from the post and stands on its own;
    none of them is a summary of the whole article.
