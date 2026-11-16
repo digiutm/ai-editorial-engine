@@ -17,3 +17,6 @@ Thumbs.db
 # Working files the workflows create
 check.txt
 pr-body.md
+
+# Skill ZIPs built by scripts/package_skills.py (published as release assets, not committed)
+dist/

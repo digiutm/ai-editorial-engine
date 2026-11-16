@@ -1,0 +1,41 @@
+# Builds one ZIP per skill and publishes them on the "skills-latest" release, so chat apps that
+# take uploads (Claude, ChatGPT) always get the current version from a fixed download link.
+name: Package skills
+
+on:
+  push:
+    branches: [main]
+    paths: [".claude/skills/**"]
+  workflow_dispatch:
+
+permissions:
+  contents: write   # create or replace the release
+
+concurrency:
+  group: package-skills
+  cancel-in-progress: true
+
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v6
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+
+      - run: pip install -r requirements.txt
+
+      - name: Build the ZIPs
+        run: python scripts/package_skills.py
+
+      - name: Publish them on the skills-latest release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release delete skills-latest --yes --cleanup-tag || true
+          gh release create skills-latest dist/*.zip \
+            --title "Latest skills" \
+            --notes "One ZIP per skill, rebuilt from .claude/skills/ on $(date -u +%Y-%m-%d). Upload a ZIP in Claude (Customize > Skills > Add > Upload skill) or ChatGPT (Plugins > Skills > Add skill > Upload from your computer)."
