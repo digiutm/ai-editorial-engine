@@ -42,8 +42,8 @@ files it points to. If anything here conflicts with a prompt, this file wins.
 ## Skills
 
 Skills are step-by-step procedures in the open Agent Skills format: one folder per skill with a
-`SKILL.md` file. The source is `.claude/skills/`. Copies for other tools live in `.agents/skills/`,
-`.github/skills/`, `.gemini/skills/` and `.grok/skills/`; never edit the copies. If your tool has
+`SKILL.md` file. The source is `.claude/skills/`. Copies for other tools live in `.agents/skills/` and
+`.github/skills/`; never edit the copies. If your tool has
 no skills feature, open the skill's `SKILL.md` and follow it step by step.
 
 File names are lowercase, words joined with hyphens, no dates in slugs.

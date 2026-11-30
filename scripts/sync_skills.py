@@ -3,11 +3,10 @@
     python scripts/sync_skills.py
 
 .claude/skills/ stays the single source. This makes copies in:
-    .agents/skills/   (OpenAI Codex, Cursor and other agents)
+    .agents/skills/   (OpenAI Codex, Gemini CLI; Cursor and Grok Build read it too)
     .github/skills/   (GitHub Copilot)
-    .gemini/skills/   (Gemini CLI)
-    .grok/skills/     (Grok Build)
-Cursor also reads .claude/skills/ directly. Edit skills only in .claude/skills/, run this script,
+Claude Code, Cursor and Grok Build also read .claude/skills/ directly, so two copies cover
+every tool in the book. Edit skills only in .claude/skills/, run this script,
 and commit the copies so cloud-based tools see them too. Copies are overwritten.
 
     python scripts/sync_skills.py --check   # exit with an error if any copy is out of date
@@ -20,7 +19,7 @@ import shutil
 from common import ROOT
 
 SOURCE = ROOT / ".claude" / "skills"
-TARGETS = [ROOT / folder / "skills" for folder in (".agents", ".github", ".gemini", ".grok")]
+TARGETS = [ROOT / folder / "skills" for folder in (".agents", ".github")]
 
 
 def snapshot(folder):

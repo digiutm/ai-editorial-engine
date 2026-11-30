@@ -31,8 +31,8 @@ serve every AI tool. Tools that open the repository read them automatically:
 | Claude Code | `CLAUDE.md` (imports `AGENTS.md`) | `.claude/skills/` |
 | Cursor | `AGENTS.md` | `.claude/skills/`, `.agents/skills/` |
 | OpenAI Codex | `AGENTS.md` | `.agents/skills/` |
-| Gemini CLI | `GEMINI.md` (imports `AGENTS.md`) | `.gemini/skills/` |
-| Grok Build | `AGENTS.md` | `.grok/skills/` |
+| Gemini CLI | `GEMINI.md` (imports `AGENTS.md`) | `.agents/skills/` |
+| Grok Build | `AGENTS.md` (and `CLAUDE.md`) | `.claude/skills/`, `.agents/skills/` |
 | GitHub Copilot | `AGENTS.md` | `.github/skills/` |
 
 Chat apps (claude.ai, ChatGPT, Gemini, Grok) connect to the repository or take uploaded skills;
@@ -62,7 +62,7 @@ the book walks through each one. Edit skills only in `.claude/skills/`, then run
 |---|---|
 | [`AGENTS.md`](AGENTS.md) | The one rulebook every AI reads first |
 | [`CLAUDE.md`](CLAUDE.md), [`GEMINI.md`](GEMINI.md) | One-line pointers that load `AGENTS.md` in Claude Code and Gemini CLI |
-| `.agents/`, `.github/skills/`, `.gemini/`, `.grok/` | Synced copies of the skills for other tools (never edit these) |
+| `.agents/skills/`, `.github/skills/` | Synced copies of the skills for other tools (never edit these) |
 | [`brand/`](brand/) | Voice, audience, offers, banned words |
 | [`config/`](config/) | Editorial rules, publishing channels, posting schedule |
 | [`.claude/skills/`](.claude/skills/) | `blog-writer`, `carousel-writer`, `fact-checker`, `repurposer` |

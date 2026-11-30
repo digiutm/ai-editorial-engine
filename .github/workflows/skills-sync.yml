@@ -4,10 +4,10 @@ name: Check skill copies
 
 on:
   pull_request:
-    paths: [".claude/skills/**", ".agents/skills/**", ".github/skills/**", ".gemini/skills/**", ".grok/skills/**"]
+    paths: [".claude/skills/**", ".agents/skills/**", ".github/skills/**"]
   push:
     branches: [main]
-    paths: [".claude/skills/**", ".agents/skills/**", ".github/skills/**", ".gemini/skills/**", ".grok/skills/**"]
+    paths: [".claude/skills/**", ".agents/skills/**", ".github/skills/**"]
   workflow_dispatch:
 
 permissions:
