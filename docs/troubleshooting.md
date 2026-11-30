@@ -11,6 +11,12 @@ is a fork, or GitHub skipped the run under load.
 Fix: `gh workflow enable draft-blog.yml`, check the file is on `main`, run it by hand with
 `gh workflow run draft-blog.yml`.
 
+**Nothing ran after your very first push.**
+Cause: the push that creates a repository's first branch may not start any workflow, even though
+the Actions tab lists them all as active.
+Fix: start each one once by hand (Actions tab > the workflow > Run workflow, or
+`gh workflow run package-skills.yml`). Every push after that triggers them normally.
+
 **It ran at the wrong time.**
 Cause: `cron` is UTC unless `timezone` sits inside the same schedule item; or normal delay.
 Fix: see `docs/timezones.md`. Move the minute off `:00`.
