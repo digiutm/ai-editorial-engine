@@ -29,6 +29,19 @@ def word_count(text: str) -> int:
     return len(re.findall(r"[A-Za-z0-9À-ɏ'’-]+", text))
 
 
+# British spellings flagged when config language is en-US (extend the list as you find more).
+US_SPELLING = {"colour": "color", "favourite": "favorite", "organise": "organize",
+               "behaviour": "behavior", "centre": "center", "personalise": "personalize"}
+
+
+def check_spelling(text: str, warnings: list) -> None:
+    if not str(CONFIG.get("language", "")).lower().startswith("en-us"):
+        return
+    found = sorted({uk for uk in US_SPELLING if re.search(r"\b" + uk, text)})
+    for uk in found:
+        warnings.append(f"British spelling '{uk}' in an en-US post; use '{US_SPELLING[uk]}'")
+
+
 def check_common(meta: dict, body: str, errors: list, warnings: list) -> None:
     for field in ("title", "slug", "status"):
         if not meta.get(field):
@@ -39,6 +52,7 @@ def check_common(meta: dict, body: str, errors: list, warnings: list) -> None:
     for phrase in BANNED:
         if phrase in text:
             errors.append(f"banned phrase: '{phrase}'")
+    check_spelling(text, warnings)
     if "[[link:" in body and meta.get("status") != "draft":
         warnings.append("internal link placeholders [[link: ...]] still in the text")
 
@@ -60,6 +74,9 @@ def check_blog(meta: dict, body: str, errors: list, warnings: list) -> None:
         warnings.append("primary keyword not in the title")
     if keyword and keyword not in " ".join(body.lower().split()[:120]):
         warnings.append("primary keyword not in the first 100 words")
+    headings = [line.lower() for line in body.splitlines() if line.startswith("## ")]
+    if keyword and not any(keyword in heading for heading in headings):
+        warnings.append("primary keyword not in any H2 heading")
     if not meta.get("sources"):
         warnings.append("no sources listed: fine only if the post makes no factual claims")
 

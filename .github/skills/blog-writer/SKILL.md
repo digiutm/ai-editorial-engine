@@ -7,7 +7,7 @@ allowed-tools: Read, Write, Edit, Glob, Grep, WebSearch, WebFetch
 # Blog writer
 
 The brief to use is passed as the argument: $ARGUMENTS
-(If your tool shows `$ARGUMENTS` literally instead of a path, ask the user which file to use.)
+(If the line above shows a placeholder instead of a file path, ask the user which file to use.)
 If no argument is given, run `python scripts/next_brief.py` and use the brief it names.
 
 ## 1. Load the rules
@@ -59,6 +59,7 @@ Before finishing, confirm:
 - The primary keyword appears in the title, the first 100 words and one H2.
 - `meta_description` length is inside the range in `config/editorial.yml`.
 - No word from `brand/banned-words.txt` appears.
+- Spelling follows `language` in `config/editorial.yml` (en-US: color, favorite, organize).
 - Every number has a source in `sources`. Every hypothetical example says it is hypothetical.
 - The call to action is the brief's `cta`, matches `brand/offers.md`, and appears once, at the end.
 

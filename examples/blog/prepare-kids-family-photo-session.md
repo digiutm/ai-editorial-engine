@@ -34,7 +34,7 @@ twenty minutes left over.
 ## 2. Pick outfits that coordinate without matching
 
 Identical white shirts and jeans tend to flatten a photo: everyone blurs into one shape. Choose
-one main colour family instead (for example soft blues and greys, or warm creams and rust) and
+one main color family instead (for example soft blues and greys, or warm creams and rust) and
 let each person wear something different within it.
 
 A few practical rules:
@@ -47,7 +47,7 @@ A few practical rules:
 
 Lay the outfits out side by side and take a quick phone photo. If one piece jumps out, swap it.
 
-## 3. Explain the session as a game, not a performance
+## 3. How to prepare kids for family photos: make it a game
 
 Children pick up on pressure. "You have to smile nicely for the photos" usually produces the
 stiff grin every parent knows. Describe the session as something fun you're doing together
@@ -69,7 +69,7 @@ Keep it small and practical:
 |---|---|
 | A snack that doesn't stain | Rescues a hungry child mid-session (skip chocolate and berries) |
 | Water in a spill-proof bottle | Keeps everyone going between setups |
-| One favourite toy | Comfort, and it often gets a natural smile |
+| One favorite toy | Comfort, and it often gets a natural smile |
 | A spare top for each child | Covers spills, sneezes and the unexpected |
 | Wipes and a hairbrush | Quick tidy-ups between shots |
 

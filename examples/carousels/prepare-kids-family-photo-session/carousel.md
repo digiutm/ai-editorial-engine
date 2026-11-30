@@ -24,8 +24,8 @@ Alt: Slide advising to book the session around the youngest child's best hours.
 
 ## Slide 3
 Headline: Coordinate, don't match
-Body: One colour family, different outfits. Skip logos and itchy new clothes.
-Alt: Slide advising coordinated outfits in one colour family instead of identical clothes.
+Body: One color family, different outfits. Skip logos and itchy new clothes.
+Alt: Slide advising coordinated outfits in one color family instead of identical clothes.
 
 ## Slide 4
 Headline: Make it a game
@@ -34,7 +34,7 @@ Alt: Slide advising parents to describe the session to children as a game.
 
 ## Slide 5
 Headline: Pack the bag tonight
-Body: Clean snack, water, favourite toy, spare top, wipes.
+Body: Clean snack, water, favorite toy, spare top, wipes.
 Alt: Slide listing what to pack: a non-staining snack, water, a toy, a spare top and wipes.
 
 ## Slide 6

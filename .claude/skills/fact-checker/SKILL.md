@@ -7,7 +7,7 @@ allowed-tools: Read, Edit, Glob, Grep, WebSearch, WebFetch
 # Fact-checker
 
 The draft to check is passed as the argument: $ARGUMENTS
-(If your tool shows `$ARGUMENTS` literally instead of a path, ask the user which file to use.)
+(If the line above shows a placeholder instead of a file path, ask the user which file to use.)
 
 ## Steps
 
